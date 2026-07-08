@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340">
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 7 2.5, 0 5" fill="#888888"/>
+  </marker>
+</defs>
+<rect width="920" height="340" fill="#ffffff"/>
+<text x="24" y="34" font-family="sans-serif" font-size="17" fill="#2c3e50" text-anchor="start" font-weight="bold">Masked Mean / Max Pooling</text>
+<text x="24" y="54" font-family="sans-serif" font-size="11" fill="#777777" text-anchor="start">model.py:348-362</text>
+<text x="210.0" y="90" font-family="sans-serif" font-size="11" fill="#777777" text-anchor="middle">可变数量实体 (per-unit state, 32维)</text>
+<rect x="56.0" y="108" width="68" height="46" rx="5" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+<text x="90.0" y="135.0" font-family="sans-serif" font-size="11" fill="#27ae60" text-anchor="middle">兵 #1</text>
+<rect x="136.0" y="108" width="68" height="46" rx="5" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+<text x="170.0" y="135.0" font-family="sans-serif" font-size="11" fill="#27ae60" text-anchor="middle">兵 #2</text>
+<rect x="216.0" y="108" width="68" height="46" rx="5" fill="#f5f5f5" stroke="#cccccc" stroke-width="1.5"/>
+<text x="250.0" y="135.0" font-family="sans-serif" font-size="11" fill="#777777" text-anchor="middle">空位</text>
+<rect x="296.0" y="108" width="68" height="46" rx="5" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+<text x="330.0" y="135.0" font-family="sans-serif" font-size="11" fill="#27ae60" text-anchor="middle">兵 #4</text>
+<text x="210.0" y="168" font-family="sans-serif" font-size="12" fill="#f39c12" text-anchor="middle" font-weight="bold">mask</text>
+<rect x="56.0" y="180" width="68" height="46" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+<text x="90.0" y="207.0" font-family="sans-serif" font-size="14" fill="#f39c12" text-anchor="middle" font-weight="bold">1</text>
+<rect x="136.0" y="180" width="68" height="46" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+<text x="170.0" y="207.0" font-family="sans-serif" font-size="14" fill="#f39c12" text-anchor="middle" font-weight="bold">1</text>
+<rect x="216.0" y="180" width="68" height="46" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+<text x="250.0" y="207.0" font-family="sans-serif" font-size="14" fill="#f39c12" text-anchor="middle" font-weight="bold">0</text>
+<rect x="296.0" y="180" width="68" height="46" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+<text x="330.0" y="207.0" font-family="sans-serif" font-size="14" fill="#f39c12" text-anchor="middle" font-weight="bold">1</text>
+<line x1="90.0" y1="154" x2="90.0" y2="180" stroke="#888888" stroke-width="1" stroke-dasharray="3,2"/>
+<line x1="170.0" y1="154" x2="170.0" y2="180" stroke="#888888" stroke-width="1" stroke-dasharray="3,2"/>
+<line x1="250.0" y1="154" x2="250.0" y2="180" stroke="#888888" stroke-width="1" stroke-dasharray="3,2"/>
+<line x1="330.0" y1="154" x2="330.0" y2="180" stroke="#888888" stroke-width="1" stroke-dasharray="3,2"/>
+<line x1="379.0" y1="203.0" x2="430" y2="140" stroke="#888888" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="379.0" y1="203.0" x2="430" y2="250" stroke="#888888" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="384.0" y="125" font-family="sans-serif" font-size="11" fill="#2980b9" text-anchor="start" font-weight="bold">Mean</text>
+<text x="384.0" y="265" font-family="sans-serif" font-size="11" fill="#8e44ad" text-anchor="start" font-weight="bold">Max</text>
+<rect x="430" y="90" width="170" height="100" rx="7" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.8"/>
+<text x="515.0" y="116" font-family="sans-serif" font-size="14" fill="#2980b9" text-anchor="middle" font-weight="bold">Mean Pooling</text>
+<text x="515.0" y="140" font-family="sans-serif" font-size="11" fill="#2c3e50" text-anchor="middle">sum / valid_count</text>
+<text x="515.0" y="160" font-family="sans-serif" font-size="10" fill="#777777" text-anchor="middle">仅对存活单位求均值</text>
+<text x="515.0" y="178" font-family="sans-serif" font-size="11" fill="#2980b9" text-anchor="middle" font-weight="bold">输出 32 维</text>
+<rect x="430" y="220" width="170" height="100" rx="7" fill="#e8daef" stroke="#8e44ad" stroke-width="1.8"/>
+<text x="515.0" y="246" font-family="sans-serif" font-size="14" fill="#8e44ad" text-anchor="middle" font-weight="bold">Max Pooling</text>
+<text x="515.0" y="270" font-family="sans-serif" font-size="11" fill="#2c3e50" text-anchor="middle">masked_fill → max</text>
+<text x="515.0" y="290" font-family="sans-serif" font-size="10" fill="#777777" text-anchor="middle">空位填 −∞ 不参与</text>
+<text x="515.0" y="308" font-family="sans-serif" font-size="11" fill="#8e44ad" text-anchor="middle" font-weight="bold">输出 32 维</text>
+<rect x="660" y="160.0" width="210" height="90" rx="8" fill="#fdedec" stroke="#e74c3c" stroke-width="2.2"/>
+<text x="765.0" y="188.0" font-family="sans-serif" font-size="15" fill="#e74c3c" text-anchor="middle" font-weight="bold">Concat</text>
+<text x="765.0" y="210.0" font-family="sans-serif" font-size="11" fill="#2c3e50" text-anchor="middle">[ mean(32) , max(32) ]</text>
+<text x="765.0" y="232.0" font-family="sans-serif" font-size="12" fill="#e74c3c" text-anchor="middle" font-weight="bold">= 64 维编码输出</text>
+<line x1="600" y1="140.0" x2="660" y2="190.0" stroke="#888888" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="600" y1="270.0" x2="660" y2="220.0" stroke="#888888" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

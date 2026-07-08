@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1050"
+     width="1120" height="1050">
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="5" refX="6" refY="2.5"
+            orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#666666"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1.5" flood-color="#00000018"/>
+    </filter>
+  </defs>
+  <rect width="1120" height="1050" fill="#ffffff"/>
+<text x="560.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">王者荣耀1v1 神经网络架构 (PPO + LSTM + Target-Unit Attention)</text>
+<text x="560.0" y="48" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">702维输入 → 5×Unit Encoder → State/Key Split → Concat (288) → LSTM (512) → 7 输出头</text>
+<rect x="16" y="62" width="300" height="428" rx="7" ry="7" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5" filter="url(#sh)"/>
+<text x="166.0" y="78" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#27ae60" font-weight="bold">输入特征 (702 维)</text>
+<rect x="26" y="92" width="280" height="84" rx="4" ry="4" fill="#ffffff50" stroke="#27ae60" stroke-width="1" filter="url(#sh)"/>
+<text x="34" y="105" text-anchor="start" font-family="sans-serif" font-size="10" fill="#2c3e50" font-weight="bold">hero_block (209维)</text>
+<text x="36" y="124" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >main_hero_unit (34): hp_rate, atk, def, spd, level, money...</text>
+<text x="36" y="138" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >enemy_hero_unit (36): 同上 + is_main_camp + 相对坐标</text>
+<text x="36" y="152" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >hero_context (139): 装备6×12+技能4×6+buff4×3+mark2×2</text>
+<rect x="26" y="180" width="280" height="84" rx="4" ry="4" fill="#ffffff50" stroke="#27ae60" stroke-width="1" filter="url(#sh)"/>
+<text x="34" y="193" text-anchor="start" font-family="sans-serif" font-size="10" fill="#2c3e50" font-weight="bold">organ_block (299维)</text>
+<text x="36" y="212" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >tower 己17+敌17 | strategic(7) | tower_target(3)</text>
+<text x="36" y="226" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >lane_agg(12) | creeps 敌3×24+己3×24</text>
+<text x="36" y="240" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >bullet(12) | cake(5) | frame_event(3) | crystals 11+11 | global(9)</text>
+<rect x="26" y="268" width="280" height="70" rx="4" ry="4" fill="#ffffff50" stroke="#27ae60" stroke-width="1" filter="url(#sh)"/>
+<text x="34" y="281" text-anchor="start" font-family="sans-serif" font-size="10" fill="#2c3e50" font-weight="bold">meta_part1 (8维)</text>
+<text x="36" y="300" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >reward_basis (7): tower, hp, money, exp, ep, lane, dmg</text>
+<text x="36" y="314" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >game_phase (1): frame_no / 20000</text>
+<rect x="26" y="342" width="280" height="84" rx="4" ry="4" fill="#ffffff50" stroke="#27ae60" stroke-width="1" filter="url(#sh)"/>
+<text x="34" y="355" text-anchor="start" font-family="sans-serif" font-size="10" fill="#2c3e50" font-weight="bold">target_unit_block (180维)</text>
+<text x="36" y="374" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >9 slots × 20: 存在标志/hp/rel_xyz/dist/in_range</text>
+<text x="36" y="388" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >atk/def/range/spd/bounty, attacking_me/enemy</text>
+<text x="36" y="402" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >can_last_hit, type(hero/soldier/tower), slot_idx</text>
+<rect x="26" y="430" width="280" height="56" rx="4" ry="4" fill="#ffffff50" stroke="#27ae60" stroke-width="1" filter="url(#sh)"/>
+<text x="34" y="443" text-anchor="start" font-family="sans-serif" font-size="10" fill="#2c3e50" font-weight="bold">history_block (6维)</text>
+<text x="36" y="462" text-anchor="start" font-family="sans-serif" font-size="8" fill="#555555" >历史动作 / 结果特征</text>
+<rect x="334" y="82" width="170" height="42" rx="4" ry="4" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="344" y="92" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="360" y="107" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >34</text>
+<text x="379" y="107" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="382" y="92" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="398" y="107" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >128</text>
+<text x="417" y="107" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="420" y="92" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="436" y="107" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >128</text>
+<text x="455" y="107" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="458" y="92" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="474" y="107" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="419.0" y="75" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2980b9" font-weight="bold">main_hero_encoder</text>
+<text x="498" y="107.0" text-anchor="end" font-family="sans-serif" font-size="7" fill="#555555" >己方英雄</text>
+<rect x="334" y="132" width="170" height="42" rx="4" ry="4" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="344" y="142" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="360" y="157" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >36</text>
+<text x="379" y="157" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="382" y="142" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="398" y="157" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >128</text>
+<text x="417" y="157" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="420" y="142" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="436" y="157" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >128</text>
+<text x="455" y="157" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="458" y="142" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="474" y="157" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="419.0" y="125" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2980b9" font-weight="bold">enemy_hero_encoder</text>
+<text x="498" y="157.0" text-anchor="end" font-family="sans-serif" font-size="7" fill="#555555" >敌方英雄</text>
+<rect x="334" y="182" width="170" height="42" rx="4" ry="4" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="344" y="192" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="360" y="207" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >24</text>
+<text x="379" y="207" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="382" y="192" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="398" y="207" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="417" y="207" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="420" y="192" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="436" y="207" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="455" y="207" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="458" y="192" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="474" y="207" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="419.0" y="175" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2980b9" font-weight="bold">creep_encoder</text>
+<text x="498" y="207.0" text-anchor="end" font-family="sans-serif" font-size="7" fill="#555555" >小兵 (6槽共享)</text>
+<rect x="334" y="232" width="170" height="42" rx="4" ry="4" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="344" y="242" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="360" y="257" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >17</text>
+<text x="379" y="257" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="382" y="242" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="398" y="257" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="417" y="257" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="420" y="242" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="436" y="257" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="455" y="257" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="458" y="242" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="474" y="257" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="419.0" y="225" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2980b9" font-weight="bold">turret_encoder</text>
+<text x="498" y="257.0" text-anchor="end" font-family="sans-serif" font-size="7" fill="#555555" >防御塔 (2塔共享)</text>
+<rect x="334" y="282" width="170" height="42" rx="4" ry="4" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="344" y="292" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="360" y="307" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >20</text>
+<text x="379" y="307" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="382" y="292" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="398" y="307" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="417" y="307" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="420" y="292" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="436" y="307" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="455" y="307" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#999" >→</text>
+<rect x="458" y="292" width="32" height="22" rx="3" ry="3" fill="#ffffff40" stroke="#2980b9" stroke-width="0.8" filter="url(#sh)"/>
+<text x="474" y="307" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2c3e50" >64</text>
+<text x="419.0" y="275" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2980b9" font-weight="bold">target_slot_encoder</text>
+<text x="498" y="307.0" text-anchor="end" font-family="sans-serif" font-size="7" fill="#555555" >Target Attention</text>
+<rect x="334" y="344" width="170" height="34" rx="4" ry="4" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<text x="419.0" y="337" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2980b9" font-weight="bold">game_info_encoder</text>
+<text x="419.0" y="364" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2c3e50" >226 → 128 → 64</text>
+<rect x="522" y="112" width="130" height="210" rx="6" ry="6" fill="#e8daef" stroke="#8e44ad" stroke-width="1.5" filter="url(#sh)"/>
+<text x="587.0" y="128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#8e44ad" font-weight="bold">State / Key Split</text>
+<text x="587.0" y="142" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#555555" >64 → state(32) + key(32)</text>
+<rect x="532" y="164" width="110" height="30" rx="3" ry="3" fill="#ffffff40" stroke="#8e44ad" stroke-width="0.8" filter="url(#sh)"/>
+<text x="587.0" y="182" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >Hero state: 32+32</text>
+<rect x="532" y="202" width="110" height="30" rx="3" ry="3" fill="#ffffff40" stroke="#8e44ad" stroke-width="0.8" filter="url(#sh)"/>
+<text x="587.0" y="220" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >Creep pool: mean+max → 64</text>
+<rect x="532" y="240" width="110" height="30" rx="3" ry="3" fill="#ffffff40" stroke="#8e44ad" stroke-width="0.8" filter="url(#sh)"/>
+<text x="587.0" y="258" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >Turret pool: mean+max → 64</text>
+<rect x="532" y="278" width="110" height="30" rx="3" ry="3" fill="#ffffff40" stroke="#8e44ad" stroke-width="0.8" filter="url(#sh)"/>
+<text x="587.0" y="296" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >Target pool: mean → 32</text>
+<text x="587.0" y="322" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d3c98" >Target Keys → attention</text>
+<rect x="670" y="67" width="180" height="32" rx="4" ry="4" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<text x="760.0" y="79" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2c3e50" font-weight="bold">game_info_h (64)</text>
+<text x="760.0" y="93" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#555555" >上下文编码输出</text>
+<rect x="670" y="113" width="180" height="210" rx="6" ry="6" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" filter="url(#sh)"/>
+<text x="760.0" y="129" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e67e22" font-weight="bold">Concat Block</text>
+<text x="760.0" y="149" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >main_hero_state (32)</text>
+<text x="760.0" y="167" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >enemy_hero_state (32)</text>
+<text x="760.0" y="185" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >creep_pool (64)</text>
+<text x="760.0" y="203" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >turret_pool (64)</text>
+<text x="760.0" y="221" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >target_state_pool (32)</text>
+<text x="760.0" y="239" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >+ game_info_h (64)</text>
+<text x="760.0" y="259" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c0392b" font-weight="bold">= 288 维</text>
+<text x="760.0" y="277" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#e67e22" >concat_mlp: 288 → 512</text>
+<rect x="868" y="107" width="140" height="170" rx="6" ry="6" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" filter="url(#sh)"/>
+<text x="938.0" y="123" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#e67e22" font-weight="bold">LSTM</text>
+<text x="938.0" y="145" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >input_size: 512</text>
+<text x="938.0" y="163" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >hidden_size: 512</text>
+<text x="938.0" y="181" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >num_layers: 1</text>
+<text x="938.0" y="199" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >batch_first: True</text>
+<text x="938.0" y="217" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >bidirectional: False</text>
+<text x="938.0" y="235" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >train: steps=16 (~3.2s)</text>
+<text x="938.0" y="253" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >eval:  steps=1</text>
+<rect x="16" y="534" width="132" height="72" rx="5" ry="5" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="82.0" y="548" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c0392b" font-weight="bold">head 0: which_button</text>
+<text x="82.0" y="566" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >MLP [512, 256, 12]</text>
+<text x="82.0" y="582" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >gain=0.01</text>
+<text x="82.0" y="594" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >选择技能按钮</text>
+<rect x="158" y="534" width="132" height="72" rx="5" ry="5" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="224.0" y="548" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c0392b" font-weight="bold">head 1: action_1</text>
+<text x="224.0" y="566" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >MLP [512, 256, 16]</text>
+<text x="224.0" y="582" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >gain=0.01</text>
+<text x="224.0" y="594" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >Move/Skill X</text>
+<rect x="300" y="534" width="132" height="72" rx="5" ry="5" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="366.0" y="548" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c0392b" font-weight="bold">head 2: action_2</text>
+<text x="366.0" y="566" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >MLP [512, 256, 16]</text>
+<text x="366.0" y="582" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >gain=0.01</text>
+<text x="366.0" y="594" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >Move/Skill Z</text>
+<rect x="442" y="534" width="132" height="72" rx="5" ry="5" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="508.0" y="548" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c0392b" font-weight="bold">head 3: action_3</text>
+<text x="508.0" y="566" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >MLP [512, 256, 16]</text>
+<text x="508.0" y="582" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >gain=0.01</text>
+<text x="508.0" y="594" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >Skill Pos X</text>
+<rect x="584" y="534" width="132" height="72" rx="5" ry="5" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="650.0" y="548" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c0392b" font-weight="bold">head 4: action_4</text>
+<text x="650.0" y="566" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >MLP [512, 256, 16]</text>
+<text x="650.0" y="582" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >gain=0.01</text>
+<text x="650.0" y="594" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >Skill Pos Z</text>
+<rect x="726" y="534" width="240" height="72" rx="5" ry="5" fill="#f5e6f8" stroke="#7d3c98" stroke-width="1.5" filter="url(#sh)"/>
+<text x="846.0" y="548" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7d3c98" font-weight="bold">head 5: target (Scaled Dot-Product Attention)</text>
+<text x="846.0" y="566" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >query = Linear(512→32) · keys = 9 slots × 32</text>
+<text x="846.0" y="582" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2c3e50" >logits = softmax(Q·K^T / sqrt(32)) → 9</text>
+<text x="846.0" y="594" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#555555" >9 slots: [空, 敌英雄, 己英雄, 小兵×3, 敌塔, 野怪]</text>
+<rect x="976" y="534" width="128" height="72" rx="5" ry="5" fill="#fef9e7" stroke="#f1c40f" stroke-width="1.5" filter="url(#sh)"/>
+<text x="1040.0" y="550" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#f1c40f" font-weight="bold">Value Head</text>
+<text x="1040.0" y="570" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2c3e50" >MLP [512, 64, 1]</text>
+<text x="1040.0" y="588" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c0392b" font-weight="bold">gain=1.0 → V(s)</text>
+<text x="82.0" y="620" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#c0392b" font-weight="bold">12维</text>
+<text x="224.0" y="620" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#c0392b" font-weight="bold">16维</text>
+<text x="366.0" y="620" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#c0392b" font-weight="bold">16维</text>
+<text x="508.0" y="620" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#c0392b" font-weight="bold">16维</text>
+<text x="650.0" y="620" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#c0392b" font-weight="bold">16维</text>
+<text x="846.0" y="620" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7d3c98" font-weight="bold">9维 (target)</text>
+<text x="1040.0" y="620" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#f1c40f" font-weight="bold">1维 V(s)</text>
+<text x="560.0" y="642" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555" >动作空间: 12 × 16 × 16 × 16 × 16 × 9 ≈ 7,077,888 组合 | 参数量: ~4.3M</text>
+<path d="M 316 134.0 Q 319 134.0 332 103.0" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 316 154.0 Q 314 154.0 332 153.0" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 316 222.0 Q 312 222.0 332 203.0" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 316 252.0 Q 312 252.0 332 253.0" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 316 384.0 Q 310 384.0 332 303.0" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 316 446 Q 309 446 332 361" stroke="#2980b9" stroke-width="1.2" fill="none" marker-end="url(#arr)" />
+<path d="M 504 103.0 Q 510 103.0 520 179" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 504 153.0 Q 510 153.0 520 217" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 504 203.0 Q 510 203.0 520 255" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 504 253.0 Q 510 253.0 520 293" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 504 303.0 Q 510 303.0 587.0 316" stroke="#7d3c98" stroke-width="1.0" fill="none" marker-end="url(#arr)" stroke-dasharray="4,3"/>
+<path d="M 652 179 Q 658 179 668 163" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 652 217 Q 658 217 668 181" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 652 255 Q 658 255 668 199" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 652 293 Q 658 293 668 217" stroke="#666666" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 504 361 Q 655 361 668 253" stroke="#2980b9" stroke-width="1.2" fill="none" marker-end="url(#arr)" />
+<path d="M 850 218.0 Q 853 218.0 866 172.0" stroke="#e67e22" stroke-width="1.5" fill="none" marker-end="url(#arr)" />
+<path d="M 1008 242.0 Q 1058 242.0 82.0 532" stroke="#e67e22" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 1008 242.0 Q 1058 242.0 224.0 532" stroke="#e67e22" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 1008 242.0 Q 1058 242.0 366.0 532" stroke="#e67e22" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 1008 242.0 Q 1058 242.0 508.0 532" stroke="#e67e22" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 1008 242.0 Q 1058 242.0 650.0 532" stroke="#e67e22" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 1008 242.0 Q 1058 242.0 846.0 532" stroke="#e67e22" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 1008 242.0 Q 1058 242.0 1040.0 532" stroke="#e67e22" stroke-width="1.0" fill="none" marker-end="url(#arr)" />
+<path d="M 587.0 322 Q 587.0 504 846.0 532" stroke="#7d3c98" stroke-width="1.0" fill="none" marker-end="url(#arr)" stroke-dasharray="3,2"/>
+<rect x="16" y="662" width="1088" height="40" rx="5" ry="5" fill="#f8f8f8" stroke="#cccccc" stroke-width="1.5" filter="url(#sh)"/>
+<text x="560.0" y="677" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >初始化: nn.init.orthogonal_ | ReLU | 隐藏层 gain=√2 | 策略头 gain=0.01 | 值头 gain=1.0 | LSTM bias=0</text>
+<text x="560.0" y="692" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555" >损失: L = L_value (MSE) + L_policy (Dual-Clip PPO, c=3.0, ε=0.2) + β × L_entropy (cosine: 0.01 → 0.003)</text>
+<rect x="16.0" y="718" width="14" height="14" rx="3" ry="3" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5" filter="url(#sh)"/>
+<text x="34.0" y="728" text-anchor="start" font-family="sans-serif" font-size="9" fill="#555555" >输入特征</text>
+<rect x="171.42857142857142" y="718" width="14" height="14" rx="3" ry="3" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<text x="189.42857142857142" y="728" text-anchor="start" font-family="sans-serif" font-size="9" fill="#555555" >编码器</text>
+<rect x="326.85714285714283" y="718" width="14" height="14" rx="3" ry="3" fill="#e8daef" stroke="#8e44ad" stroke-width="1.5" filter="url(#sh)"/>
+<text x="344.85714285714283" y="728" text-anchor="start" font-family="sans-serif" font-size="9" fill="#555555" >Split / Pool</text>
+<rect x="482.2857142857142" y="718" width="14" height="14" rx="3" ry="3" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" filter="url(#sh)"/>
+<text x="500.2857142857142" y="728" text-anchor="start" font-family="sans-serif" font-size="9" fill="#555555" >Concat / LSTM</text>
+<rect x="637.7142857142857" y="718" width="14" height="14" rx="3" ry="3" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="655.7142857142857" y="728" text-anchor="start" font-family="sans-serif" font-size="9" fill="#555555" >策略头</text>
+<rect x="793.1428571428571" y="718" width="14" height="14" rx="3" ry="3" fill="#f5e6f8" stroke="#7d3c98" stroke-width="1.5" filter="url(#sh)"/>
+<text x="811.1428571428571" y="728" text-anchor="start" font-family="sans-serif" font-size="9" fill="#555555" >Target Attention</text>
+<rect x="948.5714285714284" y="718" width="14" height="14" rx="3" ry="3" fill="#fef9e7" stroke="#f1c40f" stroke-width="1.5" filter="url(#sh)"/>
+<text x="966.5714285714284" y="728" text-anchor="start" font-family="sans-serif" font-size="9" fill="#555555" >价值头</text>
+</svg>

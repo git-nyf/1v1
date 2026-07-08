@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 920"
+     width="1180" height="920">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 3, 0 6" fill="#666666"/>
+    </marker>
+    <marker id="arr-b" markerWidth="8" markerHeight="6" refX="7" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 3, 0 6" fill="#2980b9"/>
+    </marker>
+    <marker id="arr-o" markerWidth="8" markerHeight="6" refX="7" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 3, 0 6" fill="#e67e22"/>
+    </marker>
+    <marker id="arr-r" markerWidth="8" markerHeight="6" refX="7" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 3, 0 6" fill="#c0392b"/>
+    </marker>
+    <marker id="arr-y" markerWidth="8" markerHeight="6" refX="7" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 3, 0 6" fill="#f1c40f"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1.5" flood-color="#00000018"/>
+    </filter>
+  </defs>
+  <rect width="1180" height="920" fill="#ffffff"/>
+<text x="590.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">腾讯开悟 王者荣耀1v1 系统架构总览</text>
+<text x="590.0" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">PPO + LSTM + Target-Unit Attention | kaiwudrl v5.39.10 | hok_env v61.1.4</text>
+<text x="155.0" y="75" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2980b9">Actor 推理侧 (aisrv)</text>
+<text x="427.0" y="75" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#7f8c8d">样本传输</text>
+<text x="699.0" y="75" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#e67e22">Learner 训练侧 (learner)</text>
+<rect x="20" y="98" width="270" height="102" rx="6" ry="6" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<text x="155.0" y="122.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">① 对局配置 &amp; 阵容采样</text>
+<text x="155.0" y="143.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">阵容加权 3:2:3:2 (LL:LD:DL:DD)</text>
+<text x="155.0" y="161.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">monitor_side 语义序→物理序映射</text>
+<text x="155.0" y="179.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">auto_switch_monitor_side 支持</text>
+<rect x="20" y="214" width="270" height="102" rx="6" ry="6" fill="#f5e6f8" stroke="#8e44ad" stroke-width="1.5" filter="url(#sh)"/>
+<text x="155.0" y="238.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">② 对手选择 (三层优先级)</text>
+<text x="155.0" y="259.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">第1优先: common_ai (10%) — 不进buffer</text>
+<text x="155.0" y="277.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">第2优先: anchor (18%) — 进buffer</text>
+<text x="155.0" y="295.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">第3优先: selfplay (72%) — 不进buffer</text>
+<rect x="20" y="330" width="270" height="102" rx="6" ry="6" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5" filter="url(#sh)"/>
+<text x="155.0" y="354.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">③ 特征工程 (702维)</text>
+<text x="155.0" y="375.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">hero_block(209) + organ_block(299)</text>
+<text x="155.0" y="393.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">+ meta_part1(8) + target_unit(180)</text>
+<text x="155.0" y="411.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">+ history(6) → 共 702 维</text>
+<rect x="20" y="446" width="270" height="102" rx="6" ry="6" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<text x="155.0" y="470.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">④ 模型推理 (agent.predict)</text>
+<text x="155.0" y="491.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">Unit Encoder → Concat MLP [288→512]</text>
+<text x="155.0" y="509.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">→ LSTM (hidden=512, 1层, steps=16)</text>
+<text x="155.0" y="527.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">→ 5×MLP heads + Target Attention + Value</text>
+<rect x="20" y="562" width="270" height="102" rx="6" ry="6" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5" filter="url(#sh)"/>
+<text x="155.0" y="586.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">⑤ 环境交互 &amp; 帧收集</text>
+<text x="155.0" y="607.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">env.step(action) → obs / reward</text>
+<text x="155.0" y="625.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">FrameCollector.save_frame (按帧号)</text>
+<text x="155.0" y="643.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">终局: save_last_frame + terminal_bonus</text>
+<rect x="20" y="678" width="270" height="102" rx="6" ry="6" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5" filter="url(#sh)"/>
+<text x="155.0" y="702.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">⑥ GAE 计算 &amp; 样本打包</text>
+<text x="155.0" y="723.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">GAE: γ=0.997, λ=0.95</text>
+<text x="155.0" y="741.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">advantage z-score 归一化</text>
+<text x="155.0" y="759.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">每 16 帧打包 1 个 LSTM 训练样本</text>
+<line x1="155.0" y1="202" x2="155.0" y2="212" stroke="#666666" stroke-width="1.2" marker-end="url(#arr)" />
+<line x1="155.0" y1="318" x2="155.0" y2="328" stroke="#666666" stroke-width="1.2" marker-end="url(#arr)" />
+<line x1="155.0" y1="434" x2="155.0" y2="444" stroke="#666666" stroke-width="1.2" marker-end="url(#arr)" />
+<line x1="155.0" y1="550" x2="155.0" y2="560" stroke="#666666" stroke-width="1.2" marker-end="url(#arr)" />
+<line x1="155.0" y1="666" x2="155.0" y2="676" stroke="#666666" stroke-width="1.2" marker-end="url(#arr)" />
+<rect x="564" y="98" width="270" height="120" rx="6" ry="6" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" filter="url(#sh)"/>
+<text x="699.0" y="122.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">⑦ Learner 训练 (GPU)</text>
+<text x="699.0" y="143.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">从 Reverb 取 batch (2048 样本)</text>
+<text x="699.0" y="161.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">model.compute_loss() → PPO 总 loss</text>
+<text x="699.0" y="179.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">L = L_value + L_policy + β×L_entropy</text>
+<text x="699.0" y="197.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">Dual-Clip PPO (c=3.0, ε=0.2)</text>
+<rect x="564" y="232" width="270" height="102" rx="6" ry="6" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" filter="url(#sh)"/>
+<text x="699.0" y="256.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">⑧ 梯度更新 &amp; 优化</text>
+<text x="699.0" y="277.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">Adam (lr: 1e-4 → 2.5e-5 线性衰减)</text>
+<text x="699.0" y="295.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">grad_clip=1.0, 监控 explained_var</text>
+<text x="699.0" y="313.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">每 train_batch_size=2048 步更新一次</text>
+<rect x="564" y="348" width="270" height="102" rx="6" ry="6" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" filter="url(#sh)"/>
+<text x="699.0" y="372.3" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">⑨ 模型保存 &amp; 推送</text>
+<text x="699.0" y="393.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">每 1800s (30分钟) 保存一次模型</text>
+<text x="699.0" y="411.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">model.ckpt-{global_step}.pkl</text>
+<text x="699.0" y="429.6" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">上传到模型池供 Actor 拉取</text>
+<line x1="699.0" y1="220" x2="699.0" y2="230" stroke="#666666" stroke-width="1.2" marker-end="url(#arr)" />
+<line x1="699.0" y1="336" x2="699.0" y2="346" stroke="#666666" stroke-width="1.2" marker-end="url(#arr)" />
+<rect x="312" y="372.0" width="230" height="134" rx="8" ry="8" fill="#e8e8e8" stroke="#7f8c8d" stroke-width="1.5" filter="url(#sh)"/>
+<text x="427.0" y="398.0" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">Reverb 样本池</text>
+<text x="427.0" y="422.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">容量: 8192 (4 batch × 2048)</text>
+<text x="427.0" y="440.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">淘汰: FIFO | 采样: Uniform</text>
+<text x="427.0" y="458.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">限速: SampleToInsertRatio (4×)</text>
+<text x="427.0" y="476.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#c0392b">common_ai 局样本 → 不进缓冲池</text>
+<rect x="856" y="98" width="304" height="682" rx="6" fill="#fef9e7" stroke="#f1c40f" stroke-width="1.5" filter="url(#sh)"/>
+<text x="1008.0" y="120" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">监控面板 (每60s上报)</text>
+<text x="1008.0" y="150" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">per-lineup × per-opponent 胜率</text>
+<text x="1008.0" y="170" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">reward 13 项分拆累积</text>
+<text x="1008.0" y="190" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">per-skill 胜率 (滑窗 20 局)</text>
+<text x="1008.0" y="210" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">approx_kl / clip_frac / entropy</text>
+<text x="1008.0" y="230" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">explained_var / value_mean_std</text>
+<text x="1008.0" y="250" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">sub_action_mask_fail 统计</text>
+<rect x="20" y="824" width="1140" height="52" rx="6" ry="6" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="590.0" y="844" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">⑩ 模型池 (Model Pool)</text>
+<text x="590.0" y="862" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">模型同步频率: 1 min | 最大保存数: 25 | Actor 自动拉取最新模型</text>
+<path d="M 290 740 Q 316 740 310 439.0" stroke="#666666" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+<path d="M 542 439.0 Q 538 439.0 562 158.0" stroke="#666666" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+<line x1="699.0" y1="452" x2="699.0" y2="822" stroke="#e67e22" stroke-width="1.8" marker-end="url(#arr-o)" />
+<path d="M 155.0 822 L 155.0 788 L 12 788 L 12 98" stroke="#c0392b" stroke-width="1.8" fill="none" stroke-dasharray="6,4" marker-end="url(#arr-r)"/>
+<text x="18" y="780" text-anchor="start" font-family="sans-serif" font-size="9" fill="#c0392b">模型同步 (1 min)</text>
+<path d="M 290 720 Q 830 720 854 409.0" stroke="#f1c40f" stroke-width="1.5" fill="none" marker-end="url(#arr-y)"/>
+<path d="M 834 283.0 Q 830 283.0 854 469.0" stroke="#f1c40f" stroke-width="1.5" fill="none" marker-end="url(#arr-y)"/>
+<text x="304" y="429.0" text-anchor="end" font-family="sans-serif" font-size="9" fill="#555555">send_sample_data()</text>
+<text x="550" y="449.0" text-anchor="start" font-family="sans-serif" font-size="9" fill="#555555">sample batch</text>
+<rect x="20.0" y="904" width="15" height="15" rx="3" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+<text x="41.0" y="915" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">Actor 推理侧</text>
+<rect x="210.0" y="904" width="15" height="15" rx="3" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+<text x="231.0" y="915" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">特征/数据处理</text>
+<rect x="400.0" y="904" width="15" height="15" rx="3" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+<text x="421.0" y="915" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">Learner 训练侧</text>
+<rect x="590.0" y="904" width="15" height="15" rx="3" fill="#f5e6f8" stroke="#8e44ad" stroke-width="1.5"/>
+<text x="611.0" y="915" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">对手选择</text>
+<rect x="780.0" y="904" width="15" height="15" rx="3" fill="#e8e8e8" stroke="#7f8c8d" stroke-width="1.5"/>
+<text x="801.0" y="915" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">基础设施</text>
+<rect x="970.0" y="904" width="15" height="15" rx="3" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="991.0" y="915" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">模型池</text>
+</svg>

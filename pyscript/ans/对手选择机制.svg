@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 620" width="820" height="620">
+<defs><marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><polygon points="0 0, 8 3, 0 6" fill="#666"/></marker></defs>
+<rect width="820" height="620" fill="#ffffff"/>
+<text x="410.0" y="34" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">对手选择三层机制 (防退化核心)</text>
+<text x="410.0" y="56" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">优先级级联判断: common_ai → anchor → selfplay | train_workflow.py + conf.py</text>
+<rect x="310.0" y="85" width="200" height="36" rx="6" fill="#f0f0f0" stroke="#ccc" stroke-width="2"/>
+<text x="410.0" y="105" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">每局开始</text>
+<line x1="410.0" y1="121" x2="410.0" y2="145" stroke="#666" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="230.0" y="145" width="360" height="56" rx="6" fill="#e67e2240" stroke="#e67e22" stroke-width="2"/>
+<text x="410.0" y="165" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">① 按阵容轮转: common_ai? (10%)</text>
+<text x="410.0" y="187" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">每 lineup 独立计数，round(1/0.10)=10局中1局命中</text>
+<text x="410.0" y="204" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">命中 → Common AI 对手，样本不进 buffer</text>
+<rect x="50.0" y="245" width="170" height="82" rx="6" fill="#fff3e0" stroke="#e67e22" stroke-width="2"/>
+<text x="135.0" y="265" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">Common AI 局</text>
+<text x="135.0" y="287" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">对手: 内置规则 AI</text>
+<text x="135.0" y="304" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">样本: 不进训练 buffer</text>
+<text x="135.0" y="321" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">目的: 监控绝对实力</text>
+<text x="135.0" y="338" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">do_samples = False</text>
+<line x1="320.0" y1="201" x2="135.0" y2="245" stroke="#e67e22" stroke-width="2" marker-end="url(#arr)"/>
+<text x="227.5" y="215.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#e67e22">命中 10%</text>
+<line x1="410.0" y1="201" x2="410.0" y2="245" stroke="#666" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="230.0" y="245" width="360" height="56" rx="6" fill="#8e44ad40" stroke="#8e44ad" stroke-width="2"/>
+<text x="410.0" y="265" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">② 随机抽签: anchor? (20%)</text>
+<text x="410.0" y="287" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">random.random() &lt; 0.20 命中</text>
+<text x="410.0" y="304" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">命中 → 加载预训练强模型</text>
+<rect x="600.0" y="345" width="170" height="82" rx="6" fill="#f3e5f5" stroke="#8e44ad" stroke-width="2"/>
+<text x="685.0" y="365" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">Anchor 局</text>
+<text x="685.0" y="387" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">对手: 预训练强模型</text>
+<text x="685.0" y="404" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">样本: 进训练 buffer</text>
+<text x="685.0" y="421" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">目的: 防策略退化</text>
+<text x="685.0" y="438" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">≈18% of all episodes</text>
+<line x1="500.0" y1="301" x2="685.0" y2="345" stroke="#8e44ad" stroke-width="2" marker-end="url(#arr)"/>
+<text x="592.5" y="315.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#8e44ad">命中 20%</text>
+<line x1="410.0" y1="301" x2="410.0" y2="345" stroke="#666" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="230.0" y="345" width="360" height="64" rx="6" fill="#2980b940" stroke="#2980b9" stroke-width="2"/>
+<text x="410.0" y="365" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">③ Selfplay (≈72%)</text>
+<text x="410.0" y="387" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">对手: 模型池随机历史模型</text>
+<text x="410.0" y="404" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">对手样本不进 buffer</text>
+<text x="410.0" y="421" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">实际分布: 72% sp + 18% anchor + 10% cai</text>
+<rect x="40" y="465" width="740" height="100" rx="8" fill="#f8f8f8" stroke="#ddd" stroke-width="1"/>
+<text x="410.0" y="489" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">对手分布汇总 (≈ per 100 局)</text>
+<rect x="80" y="509" width="66.0" height="16" rx="3" fill="#e67e22"/>
+<text x="113.0" y="521" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#fff">Common AI 10局 (不进buffer)</text>
+<rect x="146.0" y="509" width="118.8" height="16" rx="3" fill="#8e44ad"/>
+<text x="205.4" y="521" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#fff">Anchor 18局 (进buffer)</text>
+<rect x="264.8" y="509" width="475.2" height="16" rx="3" fill="#2980b9"/>
+<text x="502.4" y="521" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#fff">Selfplay 72局 (不进buffer)</text>
+<text x="410.0" y="549" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">诊断: DL_sp 与 DL_cai 同步震荡 → reward/算法问题 | 只 sp 震荡 → selfplay分布 | 只 cai 震荡 → 灾难性遗忘</text>
+<text x="410.0" y="600" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#999">数据来源: train_workflow.py EpisodeRunner.run_episodes() | conf.py COMMON_AI_MIX_RATIO / ANCHOR_MIX_RATIO</text>
+</svg>

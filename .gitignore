@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# IDE and local assistant settings
+.idea/
+.vscode/
+.claude/
+
+# Runtime noise
+*.log

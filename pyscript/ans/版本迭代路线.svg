@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="1000" height="580">
+<rect width="1000" height="580" fill="#ffffff"/>
+<text x="500.0" y="34" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">版本迭代路线图 (v1 → v16)</text>
+<text x="500.0" y="56" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">conf.py 注释完整记录 | 「症状 → 假设 → 验证 → 结论」数据驱动方法论</text>
+<line x1="80" y1="260" x2="940" y2="260" stroke="#ddd" stroke-width="3"/>
+<circle cx="80.0" cy="260" r="12" fill="#e67e22" stroke="#e67e22" stroke-width="2"/>
+<text x="80.0" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e67e22">v1→v2</text>
+<text x="80.0" y="200" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">PBRS 残差诊断</text>
+<text x="80.0" y="218" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">tower 10→0, money 50→5</text>
+<text x="80.0" y="233" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">解决 -(1-γ)ΣΦ 残差 → 胜方 dense 为负</text>
+<line x1="92.0" y1="260" x2="211.33333333333334" y2="260" stroke="#e67e22" stroke-width="2"/>
+<circle cx="223.33333333333334" cy="260" r="12" fill="#2980b9" stroke="#2980b9" stroke-width="2"/>
+<text x="223.33333333333334" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2980b9">v7</text>
+<text x="223.33333333333334" y="200" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">Raw Differential</text>
+<text x="223.33333333333334" y="218" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">γΦ'−Φ → Φ'−Φ 架构修正</text>
+<text x="223.33333333333334" y="233" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">与绝悟/OpenAI Five 形式一致</text>
+<line x1="235.33333333333334" y1="260" x2="354.6666666666667" y2="260" stroke="#2980b9" stroke-width="2"/>
+<circle cx="366.6666666666667" cy="260" r="12" fill="#27ae60" stroke="#27ae60" stroke-width="2"/>
+<text x="366.6666666666667" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#27ae60">v8</text>
+<text x="366.6666666666667" y="200" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">量级 1:1 对齐</text>
+<text x="366.6666666666667" y="218" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">money/exp weight=0.008×MAX=160</text>
+<text x="366.6666666666667" y="233" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">与绝悟 Table 6 per-unit 对齐</text>
+<line x1="378.6666666666667" y1="260" x2="498.0" y2="260" stroke="#27ae60" stroke-width="2"/>
+<circle cx="510.0" cy="260" r="12" fill="#e67e22" stroke="#e67e22" stroke-width="2"/>
+<text x="510.0" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e67e22">v10</text>
+<text x="510.0" y="200" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">Quartic 数学修正</text>
+<text x="510.0" y="218" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">发现 v8 推导有误 (差 25%)</text>
+<text x="510.0" y="233" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">hero_hp=2.0, tower=6.67</text>
+<line x1="522.0" y1="260" x2="641.3333333333334" y2="260" stroke="#e67e22" stroke-width="2"/>
+<circle cx="653.3333333333334" cy="260" r="12" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<text x="653.3333333333334" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#c0392b">v11</text>
+<text x="653.3333333333334" y="340" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">一次改 8 项</text>
+<text x="653.3333333333334" y="358" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">4 个诊断全错 → 全线撤回</text>
+<text x="653.3333333333334" y="373" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">方法论转折点</text>
+<text x="653.3333333333334" y="310" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#c0392b">⬆ 方法论转折: 从「想当然」转向数据驱动</text>
+<line x1="665.3333333333334" y1="260" x2="784.6666666666667" y2="260" stroke="#c0392b" stroke-width="2"/>
+<circle cx="796.6666666666667" cy="260" r="12" fill="#2980b9" stroke="#2980b9" stroke-width="2"/>
+<text x="796.6666666666667" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2980b9">v12→v14</text>
+<text x="796.6666666666667" y="200" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">补刀三轮校准</text>
+<text x="796.6666666666667" y="218" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">last_hit 0.5→0.2→0.1→0.15</text>
+<text x="796.6666666666667" y="233" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">补刀占比 67%→35%, 推塔→44%</text>
+<line x1="808.6666666666667" y1="260" x2="928.0" y2="260" stroke="#2980b9" stroke-width="2"/>
+<circle cx="940.0" cy="260" r="12" fill="#27ae60" stroke="#27ae60" stroke-width="2"/>
+<text x="940.0" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#27ae60">v14→v16</text>
+<text x="940.0" y="200" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">零和修复</text>
+<text x="940.0" y="218" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">SAFE_SIEGE_BONUS=0, MINION_DAMAGE=0</text>
+<text x="940.0" y="233" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555555">保证击杀+tower 严格零和</text>
+<circle cx="80.0" cy="525" r="7" fill="#2980b9"/>
+<text x="94.0" y="529" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">关键架构/方法变更</text>
+<circle cx="330.0" cy="525" r="7" fill="#27ae60"/>
+<text x="344.0" y="529" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">成功迭代</text>
+<circle cx="580.0" cy="525" r="7" fill="#e67e22"/>
+<text x="594.0" y="529" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">Bug 修正</text>
+<circle cx="830.0" cy="525" r="7" fill="#c0392b"/>
+<text x="844.0" y="529" text-anchor="start" font-family="sans-serif" font-size="10" fill="#555555">失败 (v11)</text>
+<text x="500.0" y="562" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#999">来源: conf.py 注释 v2→v16 完整记录 | reward_process.py 版本注释</text>
+</svg>
